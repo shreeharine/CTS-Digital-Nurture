@@ -1,0 +1,18 @@
+.course-card {
+  border: 1px solid #ccc;
+  padding: 16px;
+  margin: 8px 0;
+  border-radius: 4px;
+}
+
+.card--enrolled {
+  background-color: #e8f5e9;
+}
+
+.card--full {
+  font-weight: bold;
+}
+
+.expanded {
+  min-height: 150px;
+}

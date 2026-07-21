@@ -1,0 +1,91 @@
+<h2>Student Enrollment Form</h2>
+
+@if (submitted) {
+  <div style="color: green; padding: 10px; border: 1px solid green;">
+    Enrollment request submitted successfully!
+  </div>
+}
+
+<form #enrollForm="ngForm" (ngSubmit)="onSubmit(enrollForm)">
+
+  <!-- Student Name -->
+  <div>
+    <label>Student Name:</label>
+    <input type="text"
+           name="studentName"
+           [(ngModel)]="studentName"
+           #nameCtrl="ngModel"
+           required
+           minlength="3" />
+    @if (nameCtrl.touched && nameCtrl.errors?.['required']) {
+      <span style="color:red">Name is required</span>
+    }
+    @if (nameCtrl.touched && nameCtrl.errors?.['minlength']) {
+      <span style="color:red">Name must be at least 3 characters</span>
+    }
+  </div>
+
+  <br/>
+
+  <!-- Student Email -->
+  <div>
+    <label>Student Email:</label>
+    <input type="email"
+           name="studentEmail"
+           [(ngModel)]="studentEmail"
+           #emailCtrl="ngModel"
+           required
+           email />
+    @if (emailCtrl.touched && emailCtrl.errors?.['required']) {
+      <span style="color:red">Email is required</span>
+    }
+    @if (emailCtrl.touched && emailCtrl.errors?.['email']) {
+      <span style="color:red">Please enter a valid email</span>
+    }
+  </div>
+
+  <br/>
+
+  <!-- Course ID -->
+  <div>
+    <label>Course ID:</label>
+    <input type="number"
+           name="courseId"
+           [(ngModel)]="courseId"
+           #courseCtrl="ngModel"
+           required />
+    @if (courseCtrl.touched && courseCtrl.errors?.['required']) {
+      <span style="color:red">Course ID is required</span>
+    }
+  </div>
+
+  <br/>
+
+  <!-- Preferred Semester -->
+  <div>
+    <label>Preferred Semester:</label>
+    <select name="preferredSemester"
+            [(ngModel)]="preferredSemester"
+            required>
+      <option value="Odd">Odd</option>
+      <option value="Even">Even</option>
+    </select>
+  </div>
+
+  <br/>
+
+  <!-- Agree to Terms -->
+  <div>
+    <input type="checkbox"
+           name="agreeToTerms"
+           [(ngModel)]="agreeToTerms"
+           required />
+    <label>I agree to the terms and conditions</label>
+  </div>
+
+  <br/>
+
+  <button type="submit" [disabled]="enrollForm.invalid">Submit</button>
+  <button type="button" (click)="onReset(enrollForm)">Reset</button>
+
+</form>

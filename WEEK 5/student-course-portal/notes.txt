@@ -1,0 +1,15 @@
+angular.json - Workspace configuration file that defines build, serve, and test options for the Angular project.
+tsconfig.json - Root TypeScript configuration file that sets compiler options for the entire workspace.
+tsconfig.app.json - TypeScript configuration specific to the application build (extends tsconfig.json).
+package.json - Lists all npm dependencies, devDependencies, and scripts (like ng serve, ng build) for the project.
+src/main.ts - Entry point of the Angular application that bootstraps the root AppComponent using app.config.ts.
+src/app/app.config.ts - Standalone API configuration file that sets up providers like routing for the application (replaces app.module.ts in modern Angular).
+src/app/app.ts - Root component of the application with the AppComponent class, template, and styles.
+src/index.html - The single HTML page that the browser loads. Angular injects the compiled app into the app-root selector here.
+
+angular.json budgets note:
+The budgets configuration under architect > build > configurations > production controls
+the maximum allowed file size for the compiled output.
+maximumWarning - Shows a warning if the bundle size exceeds this threshold (default: 500kb).
+maximumError - Fails the build if the bundle size exceeds this threshold (default: 1mb).
+These help prevent accidentally shipping oversized bundles to production.

@@ -1,0 +1,95 @@
+<h2>Reactive Enrollment Form</h2>
+
+@if (submitted) {
+  <div style="color: green; padding: 10px; border: 1px solid green;">
+    Enrollment submitted successfully!
+  </div>
+}
+
+<form [formGroup]="enrollForm" (ngSubmit)="onSubmit()">
+
+  <!-- Student Name -->
+  <div>
+    <label>Student Name:</label>
+    <input type="text" formControlName="studentName" />
+    @if (enrollForm.get('studentName')?.touched && enrollForm.get('studentName')?.errors?.['required']) {
+      <span style="color:red">Name is required</span>
+    }
+    @if (enrollForm.get('studentName')?.touched && enrollForm.get('studentName')?.errors?.['minlength']) {
+      <span style="color:red">Name must be at least 3 characters</span>
+    }
+  </div>
+
+  <br/>
+
+  <!-- Student Email -->
+  <div>
+    <label>Student Email:</label>
+    <input type="email" formControlName="studentEmail" />
+    @if (enrollForm.get('studentEmail')?.touched && enrollForm.get('studentEmail')?.errors?.['required']) {
+      <span style="color:red">Email is required</span>
+    }
+    @if (enrollForm.get('studentEmail')?.touched && enrollForm.get('studentEmail')?.errors?.['email']) {
+      <span style="color:red">Please enter a valid email</span>
+    }
+    @if (enrollForm.get('studentEmail')?.touched && enrollForm.get('studentEmail')?.errors?.['emailTaken']) {
+      <span style="color:red">Email is already taken</span>
+    }
+  </div>
+
+  <br/>
+
+  <!-- Course ID with custom validator -->
+  <div>
+    <label>Course ID:</label>
+    <input type="text" formControlName="courseId" />
+    @if (enrollForm.get('courseId')?.touched && enrollForm.get('courseId')?.errors?.['required']) {
+      <span style="color:red">Course ID is required</span>
+    }
+    @if (enrollForm.get('courseId')?.errors?.['noCourseCode']) {
+      <span style="color:red">Course code starting with XX is not allowed</span>
+    }
+  </div>
+
+  <br/>
+
+  <!-- Preferred Semester -->
+  <div>
+    <label>Preferred Semester:</label>
+    <select formControlName="preferredSemester">
+      <option value="Odd">Odd</option>
+      <option value="Even">Even</option>
+    </select>
+  </div>
+
+  <br/>
+
+  <!-- Agree to Terms -->
+  <div>
+    <input type="checkbox" formControlName="agreeToTerms" />
+    <label>I agree to the terms and conditions</label>
+    @if (enrollForm.get('agreeToTerms')?.touched && enrollForm.get('agreeToTerms')?.errors?.['required']) {
+      <span style="color:red">You must agree to the terms</span>
+    }
+  </div>
+
+  <br/>
+
+  <!-- Dynamic Additional Courses (FormArray) -->
+  <div>
+    <h3>Additional Courses</h3>
+    <button type="button" (click)="addCourse()">Add Another Course</button>
+    <br/><br/>
+    @for (ctrl of additionalCourses.controls; track $index) {
+      <div>
+        <input [formControl]="$any(ctrl)" placeholder="Enter course code" />
+        <button type="button" (click)="removeCourse($index)">Remove</button>
+      </div>
+    }
+  </div>
+
+  <br/>
+
+  <button type="submit" [disabled]="enrollForm.invalid">Submit</button>
+
+</form>
