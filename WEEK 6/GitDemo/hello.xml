@@ -1,1 +1,3 @@
-<message>Hello from main branch â€” different content</message>
+<message>Hello from main branch — different content</message>
+<message>Hello from GitWork branch</message>
+<update>This is an updated line in GitWork</update>
